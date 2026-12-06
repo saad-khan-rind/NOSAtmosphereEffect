@@ -37,7 +37,7 @@ class DuoRenderer(
         "Duo home",
         previewSource = null,
         onSubjectMaskUpdated = {},
-        loadImage = { width, height -> DuoHomeImage.loadForRender(context, width, height) }
+        loadImage = { width, height -> DuoHomeImage.loadForRender(context, width, height, previewSource) }
     )
 
     private var quad: FullScreenQuad? = null

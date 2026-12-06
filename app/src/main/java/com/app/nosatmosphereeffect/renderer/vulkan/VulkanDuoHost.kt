@@ -34,6 +34,8 @@ internal class VulkanDuoHost(
     /** The home photo on the GPU is not the file's: upload it before the next frame. */
     private val homeStale = AtomicBoolean(true)
 
+    private val homePreviewSource = previewSource
+
     init {
         startNativeEngine()
     }
@@ -73,7 +75,7 @@ internal class VulkanDuoHost(
             return true
         }
         // Failing to load it keeps what is there: at worst the lock photo on both screens.
-        val image = runCatching { DuoHomeImage.loadForRender(appContext, width, height) }
+        val image = runCatching { DuoHomeImage.loadForRender(appContext, width, height, homePreviewSource) }
             .onFailure { Log.w(TAG, "Unable to load Duo's home photo", it) }
             .getOrNull() ?: return true
         try {
