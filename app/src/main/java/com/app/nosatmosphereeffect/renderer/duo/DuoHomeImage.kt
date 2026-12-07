@@ -34,10 +34,16 @@ object DuoHomeImage {
     /**
      * The home photo fitted to a [surfaceW] by [surfaceH] screen, as the
      * wallpaper is; the wallpaper itself when there is none, or it can't be read.
+     * A preview passes its [previewSource], the photo it shows as the wallpaper.
      */
-    fun loadForRender(context: Context, surfaceW: Int, surfaceH: Int): WallpaperFitHelper.RenderImage {
+    fun loadForRender(
+        context: Context,
+        surfaceW: Int,
+        surfaceH: Int,
+        previewSource: (() -> Bitmap?)? = null
+    ): WallpaperFitHelper.RenderImage {
         val source = (if (exists(context)) BitmapFactory.decodeFile(file(context).path) else null)
-            ?: return WallpaperFitHelper.loadForRender(context, surfaceW, surfaceH)
+            ?: return WallpaperFitHelper.loadForRender(context, surfaceW, surfaceH, previewSource)
         return fit(context, source, surfaceW, surfaceH)
     }
 
